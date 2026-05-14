@@ -35,6 +35,7 @@
     padding: 32px 20px 60px;
   }
 
+  /* ── Starfield background ── */
   body::before {
     content: '';
     position: fixed; inset: 0;
@@ -45,173 +46,114 @@
       radial-gradient(1px 1px at 82% 85%, rgba(255,255,255,0.20) 0%, transparent 100%),
       radial-gradient(1px 1px at 91% 11%, rgba(255,255,255,0.28) 0%, transparent 100%),
       radial-gradient(1px 1px at 24% 54%, rgba(255,255,255,0.22) 0%, transparent 100%),
+      radial-gradient(1px 1px at 66% 63%, rgba(255,255,255,0.18) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 73% 44%, rgba(255,255,255,0.24) 0%, transparent 100%),
       radial-gradient(2px 2px at 5%  5%,  rgba(77,159,255,0.20) 0%, transparent 100%),
       radial-gradient(2px 2px at 95% 95%, rgba(56,217,169,0.15) 0%, transparent 100%);
-    pointer-events: none; z-index: 0;
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .wrapper { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+  }
 
-  /* Header */
-  header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
-  .logo { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700;
-          color: var(--accent); letter-spacing: -1px;
-          text-shadow: 0 0 32px rgba(77,159,255,0.5); }
+  /* ── Header ── */
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -1px;
+    text-shadow: 0 0 32px rgba(77,159,255,0.5);
+  }
   .logo span { color: var(--accent2); }
-  .subtitle { font-size: 12px; color: var(--subtext); letter-spacing: 0.08em;
-              text-transform: uppercase; font-weight: 500; }
+  .subtitle {
+    font-size: 12px;
+    color: var(--subtext);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
 
-  /* Mode toggle */
+  /* ── Mode toggle ── */
   .mode-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .mode-label { font-family: 'Space Mono', monospace; font-size: 10px;
-                color: var(--dim); letter-spacing: 0.12em; text-transform: uppercase; }
-  .toggle-group { display: flex; background: var(--surface);
-                  border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .mode-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 0.12em; text-transform: uppercase; }
+  .toggle-group { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
   .toggle-group input[type=radio] { display: none; }
-  .toggle-group label { padding: 7px 18px; font-size: 12px; font-weight: 500;
-                        color: var(--subtext); cursor: pointer; transition: all 0.2s;
-                        letter-spacing: 0.03em; user-select: none; }
-  .toggle-group input[type=radio]:checked + label { background: var(--accent);
-                                                     color: var(--bg); font-weight: 600; }
+  .toggle-group label { padding: 7px 18px; font-size: 12px; font-weight: 500; color: var(--subtext); cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em; user-select: none; }
+  .toggle-group input[type=radio]:checked + label { background: var(--accent); color: var(--bg); font-weight: 600; }
 
-  /* Grids and cards */
+  /* ── Grid ── */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
   @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
 
-  .card { background: var(--surface); border: 1px solid var(--border);
-          border-radius: 12px; overflow: hidden; }
-  .card-header { padding: 10px 16px; border-bottom: 1px solid var(--border);
-                 font-family: 'Space Mono', monospace; font-size: 9px;
-                 letter-spacing: 0.14em; text-transform: uppercase;
-                 color: var(--accent); background: var(--surface2); }
+  /* ── Cards ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .card-header { padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); background: var(--surface2); }
   .card-body { padding: 12px 16px; }
 
-  /* Fields */
-  .field { display: grid; grid-template-columns: 1fr 140px 70px;
-           align-items: center; gap: 10px; padding: 5px 0; }
-  .field-label { font-size: 12.5px; color: var(--text); }
+  /* ── Field rows ── */
+  .field { display: grid; grid-template-columns: 1fr 140px 60px; align-items: center; gap: 10px; padding: 5px 0; }
+  .field-label { font-size: 12.5px; color: var(--text); font-weight: 400; }
   .field-label sub { font-size: 10px; color: var(--subtext); }
   .field-unit { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); }
+  input[type=text], input[type=number] { width: 100%; background: var(--bg); border: 1px solid var(--border2); border-radius: 6px; padding: 6px 10px; color: var(--accent2); font-family: 'Space Mono', monospace; font-size: 12px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  input[type=text]:focus, input[type=number]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+  input.error-field { border-color: var(--error) !important; box-shadow: 0 0 0 3px rgba(242,100,100,0.15) !important; }
 
-  input[type=text], input[type=number] {
-    width: 100%; background: var(--bg); border: 1px solid var(--border2);
-    border-radius: 6px; padding: 6px 10px; color: var(--accent2);
-    font-family: 'Space Mono', monospace; font-size: 12px; outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
-  input.error-field { border-color: var(--error) !important;
-                      box-shadow: 0 0 0 3px rgba(242,100,100,0.15) !important; }
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
 
-  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  /* ── Calculate button ── */
+  .btn-calc { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; background: var(--accent); border: none; border-radius: 10px; color: var(--bg); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; transition: all 0.2s; margin-bottom: 20px; box-shadow: 0 4px 24px rgba(77,159,255,0.25); }
+  .btn-calc:hover { background: #6cb3ff; box-shadow: 0 4px 32px rgba(77,159,255,0.45); transform: translateY(-1px); }
+  .btn-calc:active { transform: translateY(0); }
 
-  /* TLS panel */
-  .tls-card { background: var(--surface); border: 1px solid var(--border);
-              border-left: 3px solid var(--accent2);
-              border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
-  .tls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-  @media (max-width: 620px) { .tls-grid { grid-template-columns: 1fr; } }
-  .tls-col { padding: 12px 16px; }
-  .tls-col:first-child { border-right: 1px solid var(--border); }
-  .tls-col-title { font-family: 'Space Mono', monospace; font-size: 9px;
-                   letter-spacing: 0.12em; text-transform: uppercase;
-                   color: var(--accent2); margin-bottom: 10px; }
-
-  /* TLS computed output rows */
-  .tls-results { border-top: 1px solid var(--border); padding: 10px 16px; }
-  .tls-result-row { display: flex; justify-content: space-between;
-                    align-items: center; padding: 4px 0;
-                    border-bottom: 1px solid var(--border); }
-  .tls-result-row:last-child { border-bottom: none; }
-  .tls-result-label { font-size: 11px; color: var(--subtext);
-                      font-family: 'Space Mono', monospace; }
-  .tls-result-value { font-family: 'Space Mono', monospace; font-size: 12px;
-                      font-weight: 700; color: var(--accent2); }
-  .tls-result-value.warn { color: var(--warn); }
-  .tls-result-value.err  { color: var(--error); }
-  .tls-result-unit { font-size: 10px; color: var(--dim);
-                     font-family: 'Space Mono', monospace; margin-left: 6px; }
-
-  .tls-btns { display: flex; gap: 10px; padding: 12px 16px; flex-wrap: wrap; }
-  .btn-tls-compute { background: var(--accent2); color: var(--bg); border: none;
-                     border-radius: 8px; padding: 8px 18px; font-size: 12px;
-                     font-family: 'Space Mono', monospace; font-weight: 700;
-                     cursor: pointer; transition: all 0.2s; letter-spacing: 0.05em; }
-  .btn-tls-compute:hover { background: #4ff0c0; transform: translateY(-1px); }
-  .btn-tls-apply  { background: var(--surface2); color: var(--accent);
-                    border: 1px solid var(--accent); border-radius: 8px;
-                    padding: 8px 18px; font-size: 12px;
-                    font-family: 'Space Mono', monospace; font-weight: 700;
-                    cursor: pointer; transition: all 0.2s; letter-spacing: 0.05em; }
-  .btn-tls-apply:hover { background: var(--glow); }
-
-  .tls-status { font-size: 11px; color: var(--subtext); padding: 0 16px 10px;
-                font-family: 'Space Mono', monospace; min-height: 18px; }
-  .tls-status.ok  { color: var(--accent2); }
-  .tls-status.err { color: var(--error); }
-  .tls-status.warn { color: var(--warn); }
-
-  /* Calculate button */
-  .btn-calc { display: flex; align-items: center; justify-content: center; gap: 10px;
-              width: 100%; padding: 14px; background: var(--accent); border: none;
-              border-radius: 10px; color: var(--bg); font-family: 'Space Mono', monospace;
-              font-size: 13px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
-              transition: all 0.2s; margin-bottom: 20px;
-              box-shadow: 0 4px 24px rgba(77,159,255,0.25); }
-  .btn-calc:hover { background: #6cb3ff; box-shadow: 0 4px 32px rgba(77,159,255,0.45);
-                    transform: translateY(-1px); }
-
-  /* Results */
+  /* ── Results ── */
   .results-card { margin-bottom: 16px; }
-  .result-grid { display: grid; grid-template-columns: 1fr 1fr;
-                 gap: 1px; background: var(--border); }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
   @media (max-width: 560px) { .result-grid { grid-template-columns: 1fr; } }
   .result-cell { background: var(--surface2); padding: 14px 18px; transition: background 0.2s; }
   .result-cell:hover { background: #141e30; }
   .result-cell.primary { grid-column: 1 / -1; background: var(--surface); }
   .result-cell.full    { grid-column: 1 / -1; }
-  .result-label { font-size: 10px; color: var(--subtext); text-transform: uppercase;
-                  letter-spacing: 0.1em; margin-bottom: 6px; font-weight: 500; }
-  .result-value { font-family: 'Space Mono', monospace; font-size: 18px;
-                  font-weight: 700; color: var(--accent); line-height: 1.2; }
-  .result-value.green { color: var(--accent2); }
-  .result-value.warn  { color: var(--warn); }
-  .result-value.dim   { color: var(--subtext); font-size: 14px; font-weight: 400; }
+  .result-label { font-size: 10px; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; font-weight: 500; }
+  .result-value { font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .result-value.green  { color: var(--accent2); }
+  .result-value.warn   { color: var(--warn); }
+  .result-value.dim    { color: var(--subtext); font-size: 14px; font-weight: 400; }
   .result-value.placeholder { color: var(--dim); font-size: 14px; font-weight: 400; }
-  .result-unit { font-family: 'Space Mono', monospace; font-size: 10px;
-                 color: var(--dim); margin-top: 3px; }
+  .result-unit { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); margin-top: 3px; }
 
-  /* Variance budget bars */
+  /* ── Uncertainty breakdown ── */
   .breakdown { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-  .breakdown-title { font-size: 9px; color: var(--dim); text-transform: uppercase;
-                     letter-spacing: 0.12em; margin-bottom: 6px; }
+  .breakdown-title { font-size: 9px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
   .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-  .bar-label { font-family: 'Space Mono', monospace; font-size: 10px;
-               color: var(--subtext); width: 70px; flex-shrink: 0; }
-  .bar-track { flex: 1; height: 4px; background: var(--border);
-               border-radius: 2px; overflow: hidden; }
-  .bar-fill  { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
-  .bar-pct   { font-family: 'Space Mono', monospace; font-size: 9px;
-               color: var(--dim); width: 38px; text-align: right; flex-shrink: 0; }
+  .bar-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--subtext); width: 70px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+  .bar-pct { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--dim); width: 38px; text-align: right; flex-shrink: 0; }
 
-  /* Status */
-  .status { font-size: 11px; color: var(--subtext); text-align: center;
-            font-family: 'Space Mono', monospace; min-height: 18px; transition: color 0.3s; }
-  .status.ok  { color: var(--accent2); }
-  .status.err { color: var(--error); }
+  /* ── Status ── */
+  .status { font-size: 11px; color: var(--subtext); text-align: center; font-family: 'Space Mono', monospace; min-height: 18px; transition: color 0.3s; }
+  .status.ok    { color: var(--accent2); }
+  .status.err   { color: var(--error); }
 
-  /* Formula reference */
-  .formula-box { background: var(--surface); border: 1px solid var(--border);
-                 border-left: 3px solid var(--accent); border-radius: 8px;
-                 padding: 14px 18px; margin-top: 20px; }
-  .formula-box h3 { font-family: 'Space Mono', monospace; font-size: 9px;
-                    letter-spacing: 0.14em; text-transform: uppercase;
-                    color: var(--accent); margin-bottom: 12px; }
-  .formula { font-family: 'Space Mono', monospace; font-size: 11px;
-             color: var(--text); line-height: 2.2; }
-  .formula .eq  { color: var(--accent2); }
+  /* ── Formula reference ── */
+  .formula-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin-top: 20px; }
+  .formula-box h3 { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .formula { font-family: 'Space Mono', monospace; font-size: 11.5px; color: var(--text); line-height: 2; }
+  .formula .eq { color: var(--accent2); }
   .formula .sym { color: var(--warn); }
-  .formula .comment { color: var(--dim); font-size: 10px; }
 </style>
 </head>
 <body>
@@ -228,7 +170,7 @@
     <span class="mode-label">Input mode</span>
     <div class="toggle-group">
       <input type="radio" name="mode" id="mode-density" value="density" checked>
-      <label for="mode-density">Number Density (m⁻³)</label>
+      <label for="mode-density">Number Density (m&#x207b;&#xb3;)</label>
       <input type="radio" name="mode" id="mode-fraction" value="fraction">
       <label for="mode-fraction">Fractional Abundance</label>
     </div>
@@ -241,176 +183,120 @@
     <div class="card">
       <div class="card-header">Measured Quantities</div>
       <div class="card-body">
+
         <div class="field">
           <div class="field-label">Temperature <i>T</i></div>
           <input type="text" id="T" value="200">
           <div class="field-unit">K</div>
         </div>
+
         <div class="field">
           <div class="field-label">Pressure <i>P</i></div>
           <input type="text" id="P" value="1e4">
           <div class="field-unit">Pa</div>
         </div>
+
         <div class="divider"></div>
+
         <div class="field">
           <div class="field-label" id="lbl-H2"><i>n</i>(H<sub>2</sub>)</div>
           <input type="text" id="H2" value="3.09e24">
-          <div class="field-unit" id="unit-H2">m⁻³</div>
+          <div class="field-unit" id="unit-H2">m&#x207b;&#xb3;</div>
         </div>
+
         <div class="field">
           <div class="field-label" id="lbl-CH4"><i>n</i>(CH<sub>4</sub>)</div>
           <input type="text" id="CH4" value="1.45e22">
-          <div class="field-unit" id="unit-CH4">m⁻³</div>
+          <div class="field-unit" id="unit-CH4">m&#x207b;&#xb3;</div>
         </div>
+
         <div class="divider"></div>
+
         <div class="field">
-          <div class="field-label">Trace gas VMR <i>β</i></div>
+          <div class="field-label">Trace gas VMR <i>&#x3b2;</i></div>
           <input type="text" id="beta" value="0.001">
           <div class="field-unit"></div>
         </div>
+
       </div>
     </div>
 
     <!-- Uncertainties -->
     <div class="card">
-      <div class="card-header">1σ Uncertainties</div>
+      <div class="card-header">1&#x3c3; Uncertainties</div>
       <div class="card-body">
+
         <div class="field">
-          <div class="field-label">σ(<i>T</i>) &nbsp;absolute</div>
+          <div class="field-label">&#x3c3;(<i>T</i>) &nbsp;absolute</div>
           <input type="text" id="sigT" value="0.1">
           <div class="field-unit">K</div>
         </div>
+
         <div class="field">
-          <div class="field-label">σ(<i>P</i>) &nbsp;fractional</div>
+          <div class="field-label">&#x3c3;(<i>P</i>) &nbsp;fractional</div>
           <input type="text" id="sigP" value="0.001">
           <div class="field-unit"></div>
         </div>
+
         <div class="divider"></div>
+
+        <div style="font-size:10px; color:var(--subtext); letter-spacing:0.08em;
+                    text-transform:uppercase; font-weight:600; padding:6px 0 4px 0;">
+          &#x3c3;(H<sub>2</sub>) components &nbsp;&#xb7;&nbsp; combined in quadrature
+        </div>
+
         <div class="field">
-          <div class="field-label">σ(H<sub>2</sub>) fractional</div>
-          <input type="text" id="sigH2" value="0.023">
+          <div class="field-label">&#x3b5;<sub>noise</sub> &nbsp;<span style="color:var(--dim);font-size:10px;">(Eq. 43)</span></div>
+          <input type="text" id="epsNoise" value="0.012">
           <div class="field-unit"></div>
         </div>
+
         <div class="field">
-          <div class="field-label">σ(CH<sub>4</sub>) fractional</div>
+          <div class="field-label">&#x3b5;<sub>S</sub> &nbsp;<span style="color:var(--dim);font-size:10px;">(HITRAN, code 8)</span></div>
+          <input type="text" id="epsS" value="0.010">
+          <div class="field-unit"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">&#x3b5;<sub>L</sub> &nbsp;<span style="color:var(--dim);font-size:10px;">(path length)</span></div>
+          <input type="text" id="epsL" value="0.001">
+          <div class="field-unit"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">&#x3b5;<sub>lineshape</sub> &nbsp;<span style="color:var(--dim);font-size:10px;">(&#xa7;5.7)</span></div>
+          <input type="text" id="epsLS" value="0.010">
+          <div class="field-unit"></div>
+        </div>
+
+        <div class="field" style="padding-top:6px; border-top:1px dashed var(--border);">
+          <div class="field-label" style="color:var(--accent2);">&#x2192; &#x3c3;(H<sub>2</sub>) total</div>
+          <div id="sigH2_auto" style="font-family:'Space Mono',monospace;font-size:13px;
+              font-weight:700;color:var(--accent2);padding:7px 10px;
+              background:var(--surface2);border:1px solid var(--border);border-radius:6px;
+              text-align:center;min-width:90px;">0.01857</div>
+          <div class="field-unit"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-label">&#x3c3;(CH<sub>4</sub>) fractional</div>
           <input type="text" id="sigCH4" value="0.02">
           <div class="field-unit"></div>
         </div>
+
         <div class="divider"></div>
-        <div style="font-size:11px; color:var(--subtext); line-height:1.6; padding: 4px 0;">
-          σ(<i>P</i>) and σ(<i>n</i>) are fractional.<br>
-          σ(<i>T</i>) is absolute (K).<br>
-          σ(H<sub>2</sub>) can be auto-filled from the TLS panel below.
+
+        <div class="field" style="grid-template-columns:1fr; padding-top:4px;">
+          <div style="font-size:11px; color:var(--subtext); line-height:1.6;">
+            &#x3c3;(<i>P</i>), &#x3c3;(<i>n</i>), and all H<sub>2</sub> components are entered as fractions.<br>
+            &#x3c3;(<i>T</i>) is entered as absolute (K).
+          </div>
         </div>
+
       </div>
     </div>
-  </div>
-
-  <!-- TLS Noise Estimation panel -->
-  <div class="tls-card">
-    <div class="card-header" style="border-left: none; color: var(--accent2);">
-      TLS NOISE ESTIMATION &nbsp;—&nbsp; computes σ(H₂) from instrument parameters
-    </div>
-
-    <div class="tls-grid">
-      <!-- Left: instrument parameters -->
-      <div class="tls-col">
-        <div class="tls-col-title">Instrument Parameters</div>
-        <div class="field">
-          <div class="field-label">δ<sub>min</sub> &nbsp;per scan</div>
-          <input type="text" id="dmin" value="1e-4">
-          <div class="field-unit"></div>
-        </div>
-        <div class="field">
-          <div class="field-label"><i>N</i> &nbsp;averaged scans</div>
-          <input type="text" id="Nscans" value="100">
-          <div class="field-unit"></div>
-        </div>
-        <div class="field">
-          <div class="field-label"><i>L</i> &nbsp;path length</div>
-          <input type="text" id="Lcm" value="1000">
-          <div class="field-unit">cm</div>
-        </div>
-        <div class="field">
-          <div class="field-label"><i>S</i>(H<sub>2</sub>) line strength</div>
-          <input type="text" id="SH2" value="1e-26">
-          <div class="field-unit">cm/mol</div>
-        </div>
-        <div class="field">
-          <div class="field-label">ν̃<sub>0</sub> &nbsp;line centre</div>
-          <input type="text" id="nu0" value="4712.9">
-          <div class="field-unit">cm⁻¹</div>
-        </div>
-        <div class="field">
-          <div class="field-label"><i>M</i>(H<sub>2</sub>) molar mass</div>
-          <input type="text" id="MH2" value="0.002016">
-          <div class="field-unit">kg/mol</div>
-        </div>
-      </div>
-
-      <!-- Right: calibration uncertainties -->
-      <div class="tls-col">
-        <div class="tls-col-title">Calibration Uncertainties</div>
-        <div class="field">
-          <div class="field-label">σ(<i>S</i>)/<i>S</i> &nbsp;line strength</div>
-          <input type="text" id="sigSfrac" value="0.02">
-          <div class="field-unit"></div>
-        </div>
-        <div class="field">
-          <div class="field-label">σ(<i>L</i>)/<i>L</i> &nbsp;path length</div>
-          <input type="text" id="sigLfrac" value="0.001">
-          <div class="field-unit"></div>
-        </div>
-        <div style="padding-top: 14px; font-size: 11px; color: var(--subtext); line-height: 1.7;">
-          Uses <i>T</i>, <i>P</i>, and n(H<sub>2</sub>) from the Measured Quantities panel.<br><br>
-          Correct chain:<br>
-          A<sub>int</sub> = S·n·L &nbsp;[cm⁻¹]<br>
-          Δν̃<sub>D</sub> = (ν̃<sub>0</sub>/c)·√(2RT·ln2/M) &nbsp;[cm⁻¹]<br>
-          φ(ν̃<sub>0</sub>) = √(ln2/π) / Δν̃<sub>D</sub> &nbsp;[cm]<br>
-          A<sub>peak</sub> = A<sub>int</sub>·φ(ν̃<sub>0</sub>) &nbsp;[dimensionless]<br>
-          ε<sub>noise</sub> = δ<sub>min</sub> / (A<sub>peak</sub>·√N)
-        </div>
-      </div>
-    </div>
-
-    <!-- TLS computed outputs -->
-    <div class="tls-results">
-      <div class="tls-result-row">
-        <span class="tls-result-label">A<sub>int</sub> = S·n·L &nbsp;[cm⁻¹]</span>
-        <span><span class="tls-result-value" id="tls-Aint">—</span>
-              <span class="tls-result-unit">cm⁻¹</span></span>
-      </div>
-      <div class="tls-result-row">
-        <span class="tls-result-label">Δν̃<sub>D</sub> Doppler HWHM &nbsp;[cm⁻¹]</span>
-        <span><span class="tls-result-value" id="tls-dnu">—</span>
-              <span class="tls-result-unit">cm⁻¹</span></span>
-      </div>
-      <div class="tls-result-row">
-        <span class="tls-result-label">φ(ν̃<sub>0</sub>) peak line shape &nbsp;[cm]</span>
-        <span><span class="tls-result-value" id="tls-phi">—</span>
-              <span class="tls-result-unit">cm</span></span>
-      </div>
-      <div class="tls-result-row">
-        <span class="tls-result-label">A<sub>peak</sub> = A<sub>int</sub>·φ &nbsp;[dimensionless]</span>
-        <span><span class="tls-result-value" id="tls-Apeak">—</span></span>
-      </div>
-      <div class="tls-result-row">
-        <span class="tls-result-label">ε<sub>noise</sub> = δ<sub>min</sub>/(A<sub>peak</sub>·√N)</span>
-        <span><span class="tls-result-value" id="tls-enoise">—</span></span>
-      </div>
-      <div class="tls-result-row" style="background: var(--surface2); margin: 0 -16px; padding: 6px 16px;">
-        <span class="tls-result-label" style="color:var(--text); font-weight:700;">
-          ε<sub>total</sub> = √(ε<sub>noise</sub>² + (σS/S)² + (σL/L)²)
-        </span>
-        <span><span class="tls-result-value" id="tls-etotal" style="font-size:15px;">—</span></span>
-      </div>
-    </div>
-
-    <div class="tls-btns">
-      <button class="btn-tls-compute" onclick="computeTLS()">▶ Compute TLS Noise</button>
-      <button class="btn-tls-apply"   onclick="applyEpsTotal()">↗ Apply ε<sub>total</sub> → σ(H₂)</button>
-    </div>
-    <div class="tls-status" id="tls-status"></div>
   </div>
 
   <!-- Calculate -->
@@ -419,7 +305,7 @@
       <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
       <path d="M6 5l5 3-5 3V5z" fill="currentColor"/>
     </svg>
-    CALCULATE  He VMR
+    CALCULATE
   </button>
 
   <!-- Results -->
@@ -427,79 +313,96 @@
     <div class="card-header">Results</div>
     <div class="result-grid">
 
+      <!-- Primary: f_He -->
       <div class="result-cell primary">
         <div class="result-label">He Volume Mixing Ratio  f<sub>He</sub></div>
-        <div class="result-value" id="out-fHe">—</div>
+        <div class="result-value" id="out-fHe">&#x2014;</div>
         <div class="result-unit" id="out-fHe-range"></div>
       </div>
 
+      <!-- Random uncertainty -->
       <div class="result-cell">
-        <div class="result-label">± 1σ Random Uncertainty</div>
-        <div class="result-value warn" id="out-sigFHe">—</div>
-        <div class="result-unit">propagated from P, T, n(H₂), n(CH₄)</div>
+        <div class="result-label">&#xb1; 1&#x3c3; Random Uncertainty</div>
+        <div class="result-value warn" id="out-sigFHe">&#x2014;</div>
+        <div class="result-unit">
+          <span id="out-sigFHe-pct" style="color:var(--warn); font-size:11px; font-weight:600;"></span>
+          <span id="out-sigFHe-unit"> propagated from P, T, n(H&#x2082;), n(CH&#x2084;)</span>
+        </div>
       </div>
 
+      <!-- Systematic bias -->
       <div class="result-cell">
-        <div class="result-label">Systematic Bias  −β</div>
-        <div class="result-value warn" id="out-beta">—</div>
-        <div class="result-unit">one-sided downward; neglecting traces overestimates f<sub>He</sub></div>
+        <div class="result-label">Systematic Bias  &#x2212;&#x3b2;</div>
+        <div class="result-value warn" id="out-beta">&#x2014;</div>
+        <div class="result-unit">
+          <span id="out-beta-pct" style="color:var(--warn); font-size:11px; font-weight:600;"></span>
+          <span id="out-beta-unit"> one-sided downward; neglecting traces overestimates f<sub>He</sub></span>
+        </div>
       </div>
 
+      <!-- He number density -->
       <div class="result-cell">
         <div class="result-label">He Number Density  n(He)</div>
-        <div class="result-value green" id="out-nHe">—</div>
-        <div class="result-unit">m⁻³</div>
+        <div class="result-value green" id="out-nHe">&#x2014;</div>
+        <div class="result-unit">m&#x207b;&#xb3;</div>
       </div>
 
+      <!-- He density uncertainty -->
       <div class="result-cell">
-        <div class="result-label">± 1σ  n(He) Uncertainty</div>
-        <div class="result-value warn" id="out-sigNHe">—</div>
-        <div class="result-unit">m⁻³</div>
+        <div class="result-label">&#xb1; 1&#x3c3;  n(He) Uncertainty</div>
+        <div class="result-value warn" id="out-sigNHe">&#x2014;</div>
+        <div class="result-unit">
+          <span id="out-sigNHe-pct" style="color:var(--warn); font-size:11px; font-weight:600;"></span>
+          <span> m&#x207b;&#xb3;</span>
+        </div>
       </div>
 
+      <!-- Total number density -->
       <div class="result-cell">
         <div class="result-label">Total Number Density  n<sub>tot</sub></div>
-        <div class="result-value dim" id="out-ntot">—</div>
-        <div class="result-unit">m⁻³  (from ideal gas law)</div>
+        <div class="result-value dim" id="out-ntot">&#x2014;</div>
+        <div class="result-unit">m&#x207b;&#xb3;  (from ideal gas law)</div>
       </div>
 
+      <!-- Complementary H2 -->
       <div class="result-cell">
-        <div class="result-label" id="lbl-out-H2">H₂ (complementary)</div>
-        <div class="result-value dim" id="out-H2comp">—</div>
+        <div class="result-label" id="lbl-out-H2">H&#x2082; (complementary)</div>
+        <div class="result-value dim" id="out-H2comp">&#x2014;</div>
         <div class="result-unit" id="unit-out-H2"></div>
       </div>
 
+      <!-- Complementary CH4 -->
       <div class="result-cell">
-        <div class="result-label" id="lbl-out-CH4">CH₄ (complementary)</div>
-        <div class="result-value dim" id="out-CH4comp">—</div>
+        <div class="result-label" id="lbl-out-CH4">CH&#x2084; (complementary)</div>
+        <div class="result-value dim" id="out-CH4comp">&#x2014;</div>
         <div class="result-unit" id="unit-out-CH4"></div>
       </div>
 
     </div>
 
-    <!-- Variance budget bars -->
+    <!-- Error budget bars -->
     <div id="breakdown-panel" style="padding:14px 18px; display:none;">
       <div class="breakdown">
         <div class="breakdown-title">Variance Budget</div>
         <div class="bar-row">
-          <div class="bar-label">σ(H₂)</div>
+          <div class="bar-label">&#x3c3;(H&#x2082;)</div>
           <div class="bar-track"><div class="bar-fill" id="bar-H2" style="background:var(--accent); width:0%"></div></div>
-          <div class="bar-pct" id="pct-H2">—</div>
+          <div class="bar-pct" id="pct-H2">&#x2014;</div>
         </div>
         <div class="bar-row">
-          <div class="bar-label">σ(CH₄)</div>
+          <div class="bar-label">&#x3c3;(CH&#x2084;)</div>
           <div class="bar-track"><div class="bar-fill" id="bar-CH4" style="background:var(--accent2); width:0%"></div></div>
-          <div class="bar-pct" id="pct-CH4">—</div>
+          <div class="bar-pct" id="pct-CH4">&#x2014;</div>
         </div>
         <div class="bar-row">
-          <div class="bar-label">σ(P)</div>
+          <div class="bar-label">&#x3c3;(P)</div>
           <div class="bar-track"><div class="bar-fill" id="bar-P" style="background:var(--warn); width:0%"></div></div>
-          <div class="bar-pct" id="pct-P">—</div>
+          <div class="bar-pct" id="pct-P">&#x2014;</div>
         </div>
         <div class="bar-row">
-          <div class="bar-label">σ(T)</div>
+          <div class="bar-label">&#x3c3;(T)</div>
           <div class="bar-track"><div class="bar-fill" id="bar-T" style="background:#a78bfa; width:0%"></div></div>
-          <div class="bar-pct" id="pct-T">—</div>
+          <div class="bar-pct" id="pct-T">&#x2014;</div>
         </div>
       </div>
     </div>
@@ -512,292 +415,251 @@
   <div class="formula-box">
     <h3>Key Equations</h3>
     <div class="formula">
-      <span class="eq">f<sub>He</sub></span> = 1 − (k<sub>B</sub>T/P)·(n<sub>H₂</sub> + n<sub>CH₄</sub>) − β
-      <span class="comment">&nbsp;&nbsp;[eq 7]</span><br>
-
-      <span class="eq">σ(f<sub>He</sub>)</span> = (k<sub>B</sub>T/P)·√[ S²·(σ<sub>P</sub>²/P² + σ<sub>T</sub>²/T²) + ε<sub>H₂</sub>²·n<sub>H₂</sub>² + ε<sub>CH₄</sub>²·n<sub>CH₄</sub>² ]
-      <span class="comment">&nbsp;&nbsp;[eq 19]</span><br>
-
-      <span style="color:var(--dim);">──── TLS noise chain ────</span><br>
-
-      <span class="eq">A<sub>int</sub></span> = S(T)·n·L
-      <span class="comment">&nbsp;&nbsp;[cm⁻¹, integrated absorbance — not directly measured]</span><br>
-
-      <span class="eq">φ(ν̃<sub>0</sub>)</span> = √(ln2/π) / Δν̃<sub>D</sub>
-      <span class="comment">&nbsp;&nbsp;[cm, Doppler peak line shape]</span><br>
-
-      <span class="eq">A<sub>peak</sub></span> = A<sub>int</sub> · φ(ν̃<sub>0</sub>)
-      <span class="comment">&nbsp;&nbsp;[dimensionless — what WMS measures]</span><br>
-
-      <span class="eq">ε<sub>noise</sub></span> = δ<sub>min</sub> / (A<sub>peak</sub> · √N)
-      <span class="comment">&nbsp;&nbsp;[N = number of averaged scans]</span><br>
-
-      <span class="eq">ε<sub>total</sub></span> = √( ε<sub>noise</sub>² + (σ<sub>S</sub>/S)² + (σ<sub>L</sub>/L)² )
-      <span class="comment">&nbsp;&nbsp;[eq 44; use as σ(H₂) input]</span><br>
-
-      <span class="sym">β</span> enters as a one-sided systematic bias; does not add in quadrature
+      <span class="eq">f<sub>He</sub></span> = 1 &#x2212; (k<sub>B</sub>T/P)&#xb7;(n<sub>H&#x2082;</sub> + n<sub>CH&#x2084;</sub>) &#x2212; &#x3b2; &nbsp;&nbsp;<span style="color:var(--dim);">(Eq. 7)</span><br>
+      <span class="eq">&#x3c3;(f<sub>He</sub>)</span> = (k<sub>B</sub>T/P)&#xb7;&#x221a;[ (n<sub>H&#x2082;</sub>+n<sub>CH&#x2084;</sub>)&#xb2;&#xb7;(&#x3c3;<sub>P</sub>&#xb2;/P&#xb2; + &#x3c3;<sub>T</sub>&#xb2;/T&#xb2;) + &#x3c3;<sub>nH&#x2082;</sub>&#xb2; + &#x3c3;<sub>nCH&#x2084;</sub>&#xb2; ] &nbsp;&nbsp;<span style="color:var(--dim);">(Eq. 19)</span><br>
+      <span class="eq">&#x3c3;(H<sub>2</sub>)</span> = &#x221a;[ &#x3b5;<sub>noise</sub>&#xb2; + &#x3b5;<sub>S</sub>&#xb2; + &#x3b5;<sub>L</sub>&#xb2; + &#x3b5;<sub>lineshape</sub>&#xb2; ] &nbsp;&nbsp;<span style="color:var(--dim);">(Eq. 49)</span><br>
+      <span class="sym">&#x3b2;</span> enters as a one-sided systematic bias; does not add in quadrature
     </div>
   </div>
 
 </div>
 
 <script>
-// ── Constants ────────────────────────────────────────────────────────────────
-const KB    = 1.380649e-23;   // J K^-1
-const R_GAS = 8.314;          // J mol^-1 K^-1
-const C_CGS = 2.998e10;       // cm s^-1
+// ── Constants ──────────────────────────────────────────────────────────────
+const KB = 1.380649e-23;
 
-let _tlsEpsTotal = null;      // stored result for apply button
-
-// ── Mode switching ───────────────────────────────────────────────────────────
+// ── Mode switching ─────────────────────────────────────────────────────────
 document.querySelectorAll('input[name=mode]').forEach(r => {
   r.addEventListener('change', () => {
-    const density = document.querySelector('input[name=mode]:checked').value === 'density';
+    const density = r.value === 'density';
     document.getElementById('lbl-H2').innerHTML  = density ? '<i>n</i>(H<sub>2</sub>)'  : '<i>f</i>(H<sub>2</sub>)';
     document.getElementById('lbl-CH4').innerHTML = density ? '<i>n</i>(CH<sub>4</sub>)' : '<i>f</i>(CH<sub>4</sub>)';
-    document.getElementById('unit-H2').textContent  = density ? 'm⁻³' : '';
-    document.getElementById('unit-CH4').textContent = density ? 'm⁻³' : '';
-    document.getElementById('H2').value  = density ? '3.09e24' : '0.853';
-    document.getElementById('CH4').value = density ? '1.45e22' : '0.004';
+    document.getElementById('unit-H2').textContent  = density ? 'm\u207b\u00b3' : '';
+    document.getElementById('unit-CH4').textContent = density ? 'm\u207b\u00b3' : '';
+    if (density) {
+      document.getElementById('H2').value  = '3.09e24';
+      document.getElementById('CH4').value = '1.45e22';
+    } else {
+      document.getElementById('H2').value  = '0.853';
+      document.getElementById('CH4').value = '0.004';
+    }
     clearResults();
   });
 });
 
-// ── Parsing ──────────────────────────────────────────────────────────────────
+// ── Parsing ────────────────────────────────────────────────────────────────
 function parseVal(id) {
-  const s = document.getElementById(id).value.trim().replace(/×/g,'e').replace(/\s/g,'');
+  const s = document.getElementById(id).value.trim()
+    .replace(/\u00d7/g, 'e').replace(/\s/g, '');
   const v = Number(s);
   if (!isFinite(v)) throw new Error(`Invalid value for "${id}": "${s}"`);
   return v;
 }
 
-// ── Formatting ───────────────────────────────────────────────────────────────
+// ── Formatting ─────────────────────────────────────────────────────────────
 function fmtSci(v, sig=4) {
   if (v === 0) return '0';
   const exp = Math.floor(Math.log10(Math.abs(v)));
   const m   = v / Math.pow(10, exp);
-  return `${m.toFixed(sig-1)} × 10<sup>${exp}</sup>`;
+  return `${m.toFixed(sig-1)} \u00d7 10<sup>${exp}</sup>`;
 }
+
 function fmt(v, sig=5) {
   if (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e6) return fmtSci(v, sig);
-  return parseFloat(v.toPrecision(sig)).toString();
+  const s = parseFloat(v.toPrecision(sig));
+  return s.toString();
 }
-function fmtPct(v, d=2) { return (v*100).toFixed(d) + '%'; }
-function setHTML(id, html) { document.getElementById(id).innerHTML = html; }
 
-// ── Status helpers ───────────────────────────────────────────────────────────
+function setHTML(id, html) {
+  document.getElementById(id).innerHTML = html;
+}
+
+// ── Status ─────────────────────────────────────────────────────────────────
 function setStatus(msg, cls='') {
   const el = document.getElementById('status');
-  el.textContent = msg; el.className = 'status ' + cls;
+  el.textContent = msg;
+  el.className = 'status ' + cls;
 }
-function setTLSStatus(msg, cls='') {
-  const el = document.getElementById('tls-status');
-  el.textContent = msg; el.className = 'tls-status ' + cls;
-}
+
 function clearResults() {
   ['out-fHe','out-sigFHe','out-beta','out-nHe','out-sigNHe',
    'out-ntot','out-H2comp','out-CH4comp','out-fHe-range'].forEach(id => {
-    document.getElementById(id).innerHTML = '—';
+    const el = document.getElementById(id);
+    el.textContent = '\u2014';
+    el.innerHTML = '\u2014';
+  });
+  ['out-sigFHe-pct','out-beta-pct','out-sigNHe-pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '';
   });
   document.getElementById('breakdown-panel').style.display = 'none';
   setStatus('Enter values above and press CALCULATE');
 }
+
 function markError(ids) {
   document.querySelectorAll('input').forEach(el => el.classList.remove('error-field'));
-  ids.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('error-field'); });
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('error-field');
+  });
 }
 
-// ── TLS Noise Computation ───────────────────────────────────────────────────
-function computeTLS() {
-  try {
-    const T      = parseVal('T');
-    const P      = parseVal('P');
-    const dmin   = parseVal('dmin');
-    const N      = Math.round(parseVal('Nscans'));
-    const L_cm   = parseVal('Lcm');
-    const S_cgs  = parseVal('SH2');
-    const nu0    = parseVal('nu0');
-    const M      = parseVal('MH2');
-    const sigSf  = parseVal('sigSfrac');
-    const sigLf  = parseVal('sigLfrac');
-
-    if (T <= 0)  throw new Error('T must be positive');
-    if (P <= 0)  throw new Error('P must be positive');
-    if (N < 1)   throw new Error('N must be ≥ 1');
-    if (L_cm <= 0) throw new Error('L must be positive');
-
-    // Get n_H2 from the main input (density or fraction mode)
-    const mode = document.querySelector('input[name=mode]:checked').value;
-    const n_tot = P / (KB * T);
-    let n_H2_SI;
-    if (mode === 'density') {
-      n_H2_SI = parseVal('H2');
-    } else {
-      n_H2_SI = parseVal('H2') * n_tot;
-    }
-    const n_H2_cgs = n_H2_SI * 1e-6;  // m^-3 → cm^-3
-
-    // ── TLS noise chain ──────────────────────────────────────────────────
-    // A_int = S * n * L  [cm^-1]
-    const A_int = S_cgs * n_H2_cgs * L_cm;
-
-    // Doppler HWHM  delta_nu_D = (nu0/c) * sqrt(2*R*T*ln2/M)  [cm^-1]
-    const v_th_cgs = Math.sqrt(2 * R_GAS * T * Math.log(2) / M) * 100;
-    const delta_nu_D = (nu0 / C_CGS) * v_th_cgs;
-
-    // Peak of normalised Gaussian line shape  phi = sqrt(ln2/pi) / delta_nu_D  [cm]
-    const phi_peak = Math.sqrt(Math.log(2) / Math.PI) / delta_nu_D;
-
-    // Peak absorbance  A_peak = A_int * phi  [dimensionless]
-    const A_peak = A_int * phi_peak;
-
-    // Noise-limited fractional uncertainty
-    const eps_noise = dmin / (A_peak * Math.sqrt(N));
-
-    // Total fractional uncertainty (noise ⊕ line-strength ⊕ path-length)
-    const eps_total = Math.sqrt(eps_noise**2 + sigSf**2 + sigLf**2);
-
-    // ── Display ──────────────────────────────────────────────────────────
-    setHTML('tls-Aint',  `${A_int.toExponential(3)}`);
-    setHTML('tls-dnu',   `${delta_nu_D.toFixed(5)}`);
-    setHTML('tls-phi',   `${phi_peak.toFixed(2)}`);
-    setHTML('tls-Apeak', `${A_peak.toExponential(3)}`);
-    setHTML('tls-enoise',`${fmtPct(eps_noise)}`);
-
-    const etEl = document.getElementById('tls-etotal');
-    etEl.innerHTML = `${fmtPct(eps_total)}`;
-    etEl.className = 'tls-result-value' +
-      (eps_total > 0.024 ? ' warn' : '');
-
-    _tlsEpsTotal = eps_total;
-
-    const req = eps_total <= 0.024;
-    setTLSStatus(
-      `✓ ε_noise = ${fmtPct(eps_noise)}   ε_total = ${fmtPct(eps_total)}` +
-      `   (req ≤ 2.4%)   ${req ? '✓ Within requirement' : '⚠  Exceeds requirement'}`,
-      req ? 'ok' : 'warn');
-
-  } catch(e) {
-    setTLSStatus('✗   ' + (e.message || String(e)), 'err');
-  }
-}
-
-function applyEpsTotal() {
-  if (_tlsEpsTotal === null) {
-    setTLSStatus('✗   Run "Compute TLS Noise" first', 'err');
-    return;
-  }
-  document.getElementById('sigH2').value = _tlsEpsTotal.toFixed(5);
-  setTLSStatus(`✓  Applied ε_total = ${fmtPct(_tlsEpsTotal)} → σ(H₂) fractional field`, 'ok');
-}
-
-// ── He VMR Calculation ───────────────────────────────────────────────────────
+// ── Core calculation ───────────────────────────────────────────────────────
 function calculate() {
   document.querySelectorAll('input').forEach(el => el.classList.remove('error-field'));
 
   try {
-    const T      = parseVal('T');
-    const P      = parseVal('P');
-    const beta   = parseVal('beta');
-    const sigT   = parseVal('sigT');
-    const sigPf  = parseVal('sigP');
-    const sigH2f = parseVal('sigH2');
-    const sigCH4f= parseVal('sigCH4');
+    const T     = parseVal('T');
+    const P     = parseVal('P');
+    const beta  = parseVal('beta');
+    const sigT  = parseVal('sigT');      // absolute K
+    const sigPf = parseVal('sigP');      // fractional
 
-    const mode = document.querySelector('input[name=mode]:checked').value;
-    const n_tot = P / (KB * T);
+    // \u03c3(H\u2082) components, combined in quadrature (per Eq. 49)
+    const epsNoise = parseVal('epsNoise');
+    const epsS     = parseVal('epsS');
+    const epsL     = parseVal('epsL');
+    const epsLS    = parseVal('epsLS');
+    const sigH2f   = Math.sqrt(epsNoise*epsNoise + epsS*epsS
+                             + epsL*epsL + epsLS*epsLS);
 
-    if (T <= 0)            throw {msg:'Temperature must be positive', ids:['T']};
-    if (P <= 0)            throw {msg:'Pressure must be positive',    ids:['P']};
-    if (beta < 0 || beta >= 1) throw {msg:'β must be in [0, 1)',      ids:['beta']};
+    const sigCH4f  = parseVal('sigCH4');    // fractional
+
+    const mode  = document.querySelector('input[name=mode]:checked').value;
+    const raw   = parseVal('H2');
+    const rawC  = parseVal('CH4');
+
+    // Validate
+    if (T <= 0)    throw {msg:'Temperature must be positive', ids:['T']};
+    if (P <= 0)    throw {msg:'Pressure must be positive', ids:['P']};
+    if (beta < 0 || beta >= 1) throw {msg:'\u03b2 must be in [0, 1)', ids:['beta']};
 
     let n_H2, n_CH4;
+    const n_tot = P / (KB * T);
+
     if (mode === 'density') {
-      n_H2  = parseVal('H2');
-      n_CH4 = parseVal('CH4');
-      if (n_H2  < 0) throw {msg:'n(H₂) must be non-negative',  ids:['H2']};
-      if (n_CH4 < 0) throw {msg:'n(CH₄) must be non-negative', ids:['CH4']};
+      if (raw  < 0) throw {msg:'n(H\u2082) must be non-negative', ids:['H2']};
+      if (rawC < 0) throw {msg:'n(CH\u2084) must be non-negative', ids:['CH4']};
+      n_H2  = raw;
+      n_CH4 = rawC;
     } else {
-      const f_H2  = parseVal('H2');
-      const f_CH4 = parseVal('CH4');
-      if (f_H2  < 0 || f_H2  > 1) throw {msg:'f(H₂) must be in [0,1]',  ids:['H2']};
-      if (f_CH4 < 0 || f_CH4 > 1) throw {msg:'f(CH₄) must be in [0,1]', ids:['CH4']};
-      n_H2  = f_H2  * n_tot;
-      n_CH4 = f_CH4 * n_tot;
+      if (raw  < 0 || raw  > 1) throw {msg:'f(H\u2082) must be in [0,1]', ids:['H2']};
+      if (rawC < 0 || rawC > 1) throw {msg:'f(CH\u2084) must be in [0,1]', ids:['CH4']};
+      n_H2  = raw  * n_tot;
+      n_CH4 = rawC * n_tot;
     }
 
-    // ── Physics ──────────────────────────────────────────────────────────
+    // ── Physics ──
     const n_He  = n_tot - n_H2 - n_CH4 - beta * n_tot;
-    const f_He  = n_He  / n_tot;
+    const f_He  = n_He / n_tot;
     const f_H2  = n_H2  / n_tot;
     const f_CH4 = n_CH4 / n_tot;
 
     const S        = n_H2 + n_CH4;
-    const sig_P    = sigPf   * P;
+    const sig_P    = sigPf  * P;
     const sig_nH2  = sigH2f  * n_H2;
     const sig_nCH4 = sigCH4f * n_CH4;
+
     const kToverP  = KB * T / P;
 
-    // Variance contributions (eq 19 expanded)
-    const vP   = Math.pow(kToverP * S * sig_P  / P,  2);
-    const vT   = Math.pow(kToverP * S * sigT   / T,  2);
+    // Variance contributions (exact Eq. 19)
+    const vP   = Math.pow(kToverP * S * sig_P / P,   2);
+    const vT   = Math.pow(kToverP * S * sigT  / T,   2);
     const vH2  = Math.pow(kToverP * sig_nH2,          2);
     const vCH4 = Math.pow(kToverP * sig_nCH4,         2);
     const vTot = vP + vT + vH2 + vCH4;
+
     const sig_fHe = Math.sqrt(vTot);
 
     // n_He uncertainty
     const sig_nHe = Math.sqrt(
       Math.pow((1 - beta) / (KB * T) * sig_P, 2) +
       Math.pow(P * (1 - beta) / (KB * T * T) * sigT, 2) +
-      sig_nH2**2 + sig_nCH4**2
+      sig_nH2 * sig_nH2 + sig_nCH4 * sig_nCH4
     );
 
-    // ── Display ──────────────────────────────────────────────────────────
+    // ── % errors ──
+    const pct_sigFHe = f_He > 0 ? 100 * sig_fHe / f_He : 0;
+    const pct_beta   = f_He > 0 ? 100 * beta    / f_He : 0;
+    const pct_sigNHe = n_He > 0 ? 100 * sig_nHe / n_He : 0;
+
+    // ── Display ──
     setHTML('out-fHe', fmt(f_He, 5));
     setHTML('out-fHe-range',
-      `[${fmt(f_He - sig_fHe, 4)}, ${fmt(f_He + sig_fHe, 4)}] &nbsp;±1σ &nbsp;|&nbsp; ` +
+      `[${fmt(f_He - sig_fHe, 4)}, ${fmt(f_He + sig_fHe, 4)}] &nbsp;\u00b11\u03c3 &nbsp;|&nbsp; ` +
       `[${fmt(f_He - beta - sig_fHe, 4)}, ${fmt(f_He + sig_fHe, 4)}] incl. systematic`);
-    setHTML('out-sigFHe', `± ${fmt(sig_fHe, 4)}`);
-    setHTML('out-beta',   `− ${fmt(beta, 4)}`);
+
+    setHTML('out-sigFHe', `\u00b1 ${fmt(sig_fHe, 4)}`);
+    document.getElementById('out-sigFHe-pct').textContent = `(${pct_sigFHe.toFixed(2)}% of f_He)  \u00b7`;
+
+    setHTML('out-beta', `\u2212 ${fmt(beta, 4)}`);
+    document.getElementById('out-beta-pct').textContent = `(${pct_beta.toFixed(2)}% of f_He)  \u00b7`;
+
     setHTML('out-nHe',    fmtSci(n_He, 4));
-    setHTML('out-sigNHe', `± ${fmtSci(sig_nHe, 3)}`);
+    setHTML('out-sigNHe', `\u00b1 ${fmtSci(sig_nHe, 3)}`);
+    document.getElementById('out-sigNHe-pct').textContent = `(${pct_sigNHe.toFixed(2)}% of n_He)  \u00b7`;
+
     setHTML('out-ntot',   fmtSci(n_tot, 4));
 
     if (mode === 'density') {
-      document.getElementById('lbl-out-H2').innerHTML  = 'H₂ volume mixing ratio  <i>f</i>(H₂)';
-      document.getElementById('lbl-out-CH4').innerHTML = 'CH₄ volume mixing ratio  <i>f</i>(CH₄)';
+      document.getElementById('lbl-out-H2').innerHTML  = 'H\u2082 volume mixing ratio  <i>f</i>(H\u2082)';
+      document.getElementById('lbl-out-CH4').innerHTML = 'CH\u2084 volume mixing ratio  <i>f</i>(CH\u2084)';
       setHTML('out-H2comp',  fmt(f_H2,  5));
       setHTML('out-CH4comp', fmt(f_CH4, 5));
       document.getElementById('unit-out-H2').textContent  = '';
       document.getElementById('unit-out-CH4').textContent = '';
     } else {
-      document.getElementById('lbl-out-H2').innerHTML  = 'H₂ number density  <i>n</i>(H₂)';
-      document.getElementById('lbl-out-CH4').innerHTML = 'CH₄ number density  <i>n</i>(CH₄)';
+      document.getElementById('lbl-out-H2').innerHTML  = 'H\u2082 number density  <i>n</i>(H\u2082)';
+      document.getElementById('lbl-out-CH4').innerHTML = 'CH\u2084 number density  <i>n</i>(CH\u2084)';
       setHTML('out-H2comp',  fmtSci(n_H2,  4));
       setHTML('out-CH4comp', fmtSci(n_CH4, 4));
-      document.getElementById('unit-out-H2').textContent  = 'm⁻³';
-      document.getElementById('unit-out-CH4').textContent = 'm⁻³';
+      document.getElementById('unit-out-H2').textContent  = 'm\u207b\u00b3';
+      document.getElementById('unit-out-CH4').textContent = 'm\u207b\u00b3';
     }
 
-    // Variance budget bars
-    const pcts = [vH2, vCH4, vP, vT].map(v => vTot > 0 ? 100*v/vTot : 0);
-    ['H2','CH4','P','T'].forEach((k,i) => {
+    // Error budget bars
+    const pcts = [vH2, vCH4, vP, vT].map(v => vTot > 0 ? 100 * v / vTot : 0);
+    ['H2','CH4','P','T'].forEach((k, i) => {
       document.getElementById('bar-'+k).style.width = pcts[i].toFixed(1) + '%';
       document.getElementById('pct-'+k).textContent = pcts[i].toFixed(1) + '%';
     });
     document.getElementById('breakdown-panel').style.display = 'block';
 
-    setStatus('✓  Calculation complete', 'ok');
+    setStatus('\u2713  Calculation complete', 'ok');
 
   } catch(e) {
     const msg = e.msg || e.message || String(e);
-    markError(e.ids || []);
-    setStatus('✗   ' + msg, 'err');
+    const ids = e.ids || [];
+    markError(ids);
+    setStatus('\u2717   ' + msg, 'err');
   }
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+// Allow Enter key to trigger calculation
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') calculate();
+});
+
+// ── Live \u03c3(H\u2082) total update ──────────────────────────────────────────────
+function updateSigH2Auto() {
+  try {
+    const en = parseFloat(document.getElementById('epsNoise').value);
+    const eS = parseFloat(document.getElementById('epsS').value);
+    const eL = parseFloat(document.getElementById('epsL').value);
+    const eLS= parseFloat(document.getElementById('epsLS').value);
+    if ([en, eS, eL, eLS].every(v => isFinite(v) && v >= 0)) {
+      const total = Math.sqrt(en*en + eS*eS + eL*eL + eLS*eLS);
+      document.getElementById('sigH2_auto').textContent = total.toFixed(5);
+    } else {
+      document.getElementById('sigH2_auto').textContent = '\u2014';
+    }
+  } catch(e) {
+    document.getElementById('sigH2_auto').textContent = '\u2014';
+  }
+}
+['epsNoise','epsS','epsL','epsLS'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateSigH2Auto);
+});
 </script>
 </body>
 </html>
