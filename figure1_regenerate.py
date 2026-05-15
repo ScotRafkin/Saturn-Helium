@@ -6,7 +6,12 @@ Eqs. (28) and (29) of the manuscript and plots them on dual y-axes.
 
 Conditions are those given in Figure 1's caption / annotation:
     T = 200 K, P = 1e4 Pa, sigma_T = 0.1 K, sigma_P/P = 0.001,
-    eps_H2 = eps_CH4 = 0.02, gamma = 0.004, beta = 0.001.
+    eps_H2 = eps_CH4 = 0.0117, gamma = 0.004, beta = 0.001.
+
+    (Path B + Wcisło 2021 update: eps_H2 = 0.0117, reflecting the
+    Eq. 49 budget of ~1.2% after the line-shape allocation was raised
+    from 0.3% to 0.5% to maintain margin above the calculated ~0.30%
+    worst-case bias.)
 
 Saves vector PDF and SVG plus a high-DPI PNG.
 """
@@ -22,8 +27,8 @@ T0       = 200.0
 P0       = 1.0e4
 sigma_T  = 0.1
 sigma_P_over_P = 0.001
-eps_H2   = 0.02
-eps_CH4  = 0.02
+eps_H2   = 0.0117
+eps_CH4  = 0.0117
 gamma    = 0.004
 beta     = 0.001
 
@@ -49,9 +54,10 @@ sigma_f_He = prefactor * np.sqrt(under_sqrt)
 # Fractional (percent) error
 pct_err = 100.0 * sigma_f_He / f_He
 
-# Quick sanity check vs. paper text (f_He=5% -> ~38%, f_He=20% -> ~8%;
-# sigma 0.0189 -> 0.0159 over the same range)
-print("Sanity check vs. paper:")
+# Sanity check (Path B + Wcisło 2021 update):
+#   f_He = 5%  -> sigma ~ 0.0111, pct ~ 22%
+#   f_He = 20% -> sigma ~ 0.0094, pct ~ 5%
+print("Sanity check vs. Path B + Wcisło 2021 Table 1:")
 print(f"  f_He = 5%  : sigma = {np.interp(0.05, f_He, sigma_f_He):.4f}, "
       f"pct = {np.interp(0.05, f_He, pct_err):.1f}%")
 print(f"  f_He = 20% : sigma = {np.interp(0.20, f_He, sigma_f_He):.4f}, "
@@ -76,7 +82,7 @@ ax_pct.tick_params(axis='y', labelcolor='tab:blue')
 ax_pct.xaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
 ax_pct.yaxis.set_major_formatter(PercentFormatter(xmax=1.0, decimals=1))
 ax_pct.set_xlim(5, 20)
-ax_pct.set_ylim(0.05, 0.40)
+ax_pct.set_ylim(0.04, 0.24)
 
 # RMS sigma -- red dashed (right axis)
 line_rms, = ax_rms.plot(
@@ -87,7 +93,7 @@ line_rms, = ax_rms.plot(
 ax_rms.set_ylabel(r'RMS Uncertainty $\sigma(f_{\rm He})$', color='tab:red')
 ax_rms.tick_params(axis='y', labelcolor='tab:red')
 ax_rms.yaxis.set_major_formatter(FormatStrFormatter('%.4f'))
-ax_rms.set_ylim(0.0160, 0.0190)
+ax_rms.set_ylim(0.0090, 0.0120)
 
 # Title
 ax_pct.set_title('He VMR Uncertainty vs. He Volume Mixing Ratio')
@@ -96,11 +102,11 @@ ax_pct.set_title('He VMR Uncertainty vs. He Volume Mixing Ratio')
 ax_pct.legend(handles=[line_pct, line_rms],
               loc='upper right', frameon=True, framealpha=0.95)
 
-# Conditions annotation box
+# Conditions annotation box (Path B: eps_H2 = eps_CH4 = 1.6%)
 cond_text = (
     r'$T = 200$ K   $|$   $P = 1\mathrm{e}{+}04$ Pa' '\n'
     r'$\sigma_T = 0.1$ K   $|$   $\sigma_P/P = 0.1\%$' '\n'
-    r'$\epsilon_{\rm H_2} = 2\%$   $|$   $\epsilon_{\rm CH_4} = 2\%$' '\n'
+    r'$\epsilon_{\rm H_2} = 1.2\%$   $|$   $\epsilon_{\rm CH_4} = 1.2\%$' '\n'
     r'$\gamma = 0.004$   $|$   $\beta = 0.001$'
 )
 ax_pct.text(

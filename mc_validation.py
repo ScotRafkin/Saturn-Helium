@@ -12,7 +12,11 @@ For the three representative cases of Table 1:
     - Upper bound  : alpha = 0.19
 
 with sounding conditions T = 200 K, P = 1e4 Pa, sigma_T = 0.1 K,
-sigma_P/P = 0.001, eps_H2 = eps_CH4 = 0.02, gamma = 0.004, beta = 0.001.
+sigma_P/P = 0.001, eps_H2 = eps_CH4 = 0.0117, gamma = 0.004, beta = 0.001.
+
+(eps_H2 reflects the Path B + Wcisło 2021 budget Eq. 49:
+ sqrt(0.33% noise + 1.0% line strength + 0.1% path + 0.5% line shape) = 1.17%.
+ Original draft used 0.02 throughout.)
 """
 
 import numpy as np
@@ -28,8 +32,9 @@ T0       = 200.0            # K     (chamber temperature)
 P0       = 1.0e4            # Pa    (regulated chamber pressure, 0.1 bar)
 sigma_T  = 0.1              # K
 sigma_P  = 0.001 * P0       # 0.1% fractional pressure precision
-eps_H2   = 0.02             # 2% fractional H2 number density precision
-eps_CH4  = 0.02             # 2% fractional CH4 number density precision
+eps_H2   = 0.0117           # 1.17% total fractional H2 number density
+                             # precision (Eq. 49)
+eps_CH4  = 0.0117           # same; CH4 contribution negligible regardless
 gamma    = 0.004            # n_CH4 / n_H2
 beta     = 0.001            # trace gas VMR
 

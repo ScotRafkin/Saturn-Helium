@@ -184,11 +184,11 @@ class App(tk.Tk):
 
         # \u03c3(H\u2082) sub-group: four components combined in quadrature per Eq. 49
         self._sub_header(right, "\u03c3(H\u2082) COMPONENTS  \u00b7  combined in quadrature")
-        self._epsNoise_var = self._row(right, "  \u03b5_noise   (Eq. 43)",     "0.012", "")
+        self._epsNoise_var = self._row(right, "  \u03b5_noise   (Eq. 43)",     "0.0033", "")
         self._epsS_var     = self._row(right, "  \u03b5_S       (HITRAN, c8)", "0.010", "")
         self._epsL_var     = self._row(right, "  \u03b5_L       (path)",       "0.001", "")
-        self._epsLS_var    = self._row(right, "  \u03b5_lineshape (\u00a75.7)",     "0.010", "")
-        self._sigH2_auto_var = tk.StringVar(value="0.01857")
+        self._epsLS_var    = self._row(right, "  \u03b5_lineshape (\u00a75.7)",     "0.005", "")
+        self._sigH2_auto_var = tk.StringVar(value="0.01170")
         self._auto_row(right, "\u2192 \u03c3(H\u2082) total", self._sigH2_auto_var)
 
         # Live update: recompute total when any component changes

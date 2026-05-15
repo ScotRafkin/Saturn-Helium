@@ -48,7 +48,10 @@ T0       = 200.0
 P0       = 1.0e4
 sigma_T  = 0.1
 sigma_P  = 0.001 * P0
-eps_H2_noise = 0.012        # 1.2% noise-only fractional precision (Eq. 43)
+eps_H2   = 0.0117       # 1.17% total fractional precision on n(H2) from Eq. (49):
+                         # sqrt(0.33^2 + 1.0^2 + 0.1^2 + 0.5^2) = 1.17%.
+                         # (Path B + Wcisło 2021 budget; was 0.012 under the
+                         # original noise-only assumption.)
 eps_CH4  = 0.02
 gamma    = 0.004
 beta     = 0.001
@@ -63,15 +66,21 @@ RNG_SEED = 20260507
 #   S(T) = S(T0) * Q(T0)/Q(T) * exp(-c2 E"/T) / exp(-c2 E"/T0) *
 #                            * (1 - exp(-c2 nu0/T)) / (1 - exp(-c2 nu0/T0))
 #
-# For the H2 S(1) line, E" ~ 354.39 cm^-1 (J=1, v=0 rotational level)
+# For the H2 S(1) line, E" = 118.487 cm^-1 (J"=1, v"=0 lower-state energy)
+# (S-branch nomenclature: S(J") denotes J"=J, so S(1) is J"=1, not J"=2.
+# E"(J"=1) = B*J*(J+1) = 59.32 * 2 = 118.5 cm^-1 for H2 ground vibrational state.)
 # and nu0 ~ 4712.9 cm^-1. The partition function for H2 in the rigid
 # rotor + harmonic oscillator approximation has Q(T) ~ T (essentially
 # linear at T << theta_rot) -- for the purposes of d ln S / dT the
 # E" term dominates, and we include the partition correction
 # numerically below using HITRAN-style total internal partition sums.
 # ---------------------------------------------------------------------------
-E_double_prime_cm = 354.39        # cm^-1 (lower-state energy, S(1) line)
-nu0_cm            = 4712.9         # cm^-1 (line-center wavenumber)
+E_double_prime_cm = 118.487       # cm^-1  (lower-state energy E" for J"=1;
+                                  #         HITRAN 2020 value for the H2 2-0
+                                  #         S(1) line. NOTE: the S-branch label
+                                  #         denotes J", so S(1) means J"=1,
+                                  #         not J"=2.)
+nu0_cm            = 4712.9046     # cm^-1  (line-center wavenumber, HITRAN 2020)
 
 # Approximate Q(T) for ortho-H2: see HITRAN TIPS. At T near 200 K,
 # d ln Q / dT for H2 is roughly +1/T to leading order. We use
@@ -119,8 +128,8 @@ print(f"    numerical  : {fd:+.4e} K^-1   (finite difference)")
 T_induced_eps_H2 = abs(dlnS_dT_value) * sigma_T
 print(f"\nFractional n(H2) uncertainty from sigma_T = {sigma_T} K:")
 print(f"    |d ln S / dT| * sigma_T = {T_induced_eps_H2:.3e}")
-print(f"    (cf. eps_H2 noise-only  = {eps_H2_noise:.3e})")
-print(f"    ratio                   = {T_induced_eps_H2/eps_H2_noise:.3e}")
+print(f"    (cf. eps_H2 total       = {eps_H2:.3e})")
+print(f"    ratio                   = {T_induced_eps_H2/eps_H2:.3e}")
 
 # ---------------------------------------------------------------------------
 # Monte Carlo with correlated T and n(H2) errors (paired samples)
@@ -140,7 +149,7 @@ n_CH4_0 = gamma * n_H2_0
 # Independent random draws shared between both scenarios
 P_s   = rng.normal(P0, sigma_P, N_MC)
 T_s   = rng.normal(T0, sigma_T, N_MC)
-nH2_noise   = rng.normal(0, eps_H2_noise * n_H2_0,   N_MC)
+nH2_noise   = rng.normal(0, eps_H2 * n_H2_0,   N_MC)
 nCH4_noise  = rng.normal(0, eps_CH4     * n_CH4_0,   N_MC)
 
 # Two scenarios:
